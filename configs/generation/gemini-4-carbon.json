@@ -1,0 +1,18 @@
+{
+  "name": "gemini-4-carbon",
+  "route": "vertex",
+  "model": "gemini-4-carbon",
+  "max_output_tokens": 943718,
+  "request_timeout_s": 1800,
+  "max_repair_rounds": 5,
+  "max_rounds_with_progress": 8,
+  "unreadable_answer_feedback": true,
+  "fresh_starts": 2,
+  "pricing": {
+    "input_per_million": 4.0,
+    "output_per_million": 20.0,
+    "source": "Cloud Billing Catalog, Vertex AI (C7E2-9256-1C43): Gemini 4 Carbon Global Online input/output SKUs. Implicit cache reads: 'Gemini 4 Carbon Global {Text,Image} Input Caching Online' $2e-7/token; implicit caching has no write charge.",
+    "checked": "2026-11-19",
+    "cached_input_per_million": 0.2
+  }
+}

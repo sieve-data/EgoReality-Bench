@@ -1,0 +1,24 @@
+{
+  "name": "claude-fable-5-2",
+  "route": "openrouter",
+  "model": "anthropic/claude-fable-5.2",
+  "max_output_tokens": 128000,
+  "provider_order": [
+    "anthropic"
+  ],
+  "cache_frames": true,
+  "frame_cache_ttl": "1h",
+  "request_timeout_s": 1800,
+  "max_repair_rounds": 5,
+  "max_rounds_with_progress": 8,
+  "unreadable_answer_feedback": true,
+  "fresh_starts": 2,
+  "pricing": {
+    "input_per_million": 8.0,
+    "output_per_million": 40.0,
+    "source": "OpenRouter models API (anthropic/claude-fable-5.2); Anthropic list price. Cache read $0.20; 1-hour cache write $16.00 (OpenRouter input_cache_write_1h). OpenRouter's reported charge is used when present.",
+    "checked": "2026-11-19",
+    "cached_input_per_million": 0.2,
+    "cache_write_per_million": 16.0
+  }
+}

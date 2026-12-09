@@ -1,0 +1,19 @@
+{
+  "name": "qwen4-max",
+  "route": "alicloud",
+  "model": "qwen4-max",
+  "max_output_tokens": 131072,
+  "request_timeout_s": 2700,
+  "max_repair_rounds": 5,
+  "max_rounds_with_progress": 8,
+  "unreadable_answer_feedback": true,
+  "fresh_starts": 2,
+  "pricing": {
+    "input_per_million": 1.413,
+    "output_per_million": 4.24,
+    "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing (Qwen Max, US Virginia, Global scope). Implicit/explicit cache hit $0.071; explicit cache creation (5m) $1.767.",
+    "checked": "2026-11-19",
+    "cached_input_per_million": 0.071,
+    "cache_write_per_million": 1.767
+  }
+}

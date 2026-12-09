@@ -1,0 +1,904 @@
+{
+ "clip_interval_s": [
+  0,
+  15
+ ],
+ "annotation": {
+  "entity_tracks": [
+   {
+    "key": "hand_left",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Wearer's left hand is in view.",
+      "modality": "rgb"
+     }
+    ],
+    "name": "Wearer's left hand",
+    "track_status": "individual",
+    "inclusion_reason": "",
+    "created_at_s": null,
+    "destroyed_at_s": null,
+    "visibility": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "value": {
+       "availability": "known",
+       "value": "visible"
+      },
+      "cropped_by_frame": {
+       "availability": "known",
+       "value": false
+      }
+     }
+    ]
+   },
+   {
+    "key": "hand_right",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Wearer's right hand is in view.",
+      "modality": "rgb"
+     }
+    ],
+    "name": "Wearer's right hand",
+    "track_status": "individual",
+    "inclusion_reason": "",
+    "created_at_s": null,
+    "destroyed_at_s": null,
+    "visibility": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "value": {
+       "availability": "known",
+       "value": "visible"
+      },
+      "cropped_by_frame": {
+       "availability": "known",
+       "value": false
+      }
+     }
+    ]
+   },
+   {
+    "key": "cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Blue cloth is in view.",
+      "modality": "rgb"
+     }
+    ],
+    "name": "Blue cloth",
+    "track_status": "individual",
+    "inclusion_reason": "",
+    "created_at_s": null,
+    "destroyed_at_s": null,
+    "visibility": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "value": {
+       "availability": "known",
+       "value": "visible"
+      },
+      "cropped_by_frame": {
+       "availability": "known",
+       "value": false
+      }
+     }
+    ]
+   },
+   {
+    "key": "shelf_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 15.0
+      },
+      "observation": "Shelf is in view.",
+      "modality": "rgb"
+     }
+    ],
+    "name": "Shelf",
+    "track_status": "individual",
+    "inclusion_reason": "",
+    "created_at_s": null,
+    "destroyed_at_s": null,
+    "visibility": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 15.0
+      },
+      "value": {
+       "availability": "known",
+       "value": "visible"
+      },
+      "cropped_by_frame": {
+       "availability": "known",
+       "value": false
+      }
+     }
+    ]
+   },
+   {
+    "key": "main_agent",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Wearer is in view.",
+      "modality": "rgb"
+     }
+    ],
+    "name": "Wearer",
+    "track_status": "individual",
+    "inclusion_reason": "",
+    "created_at_s": null,
+    "destroyed_at_s": null,
+    "visibility": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "value": {
+       "availability": "known",
+       "value": "visible"
+      },
+      "cropped_by_frame": {
+       "availability": "known",
+       "value": false
+      }
+     }
+    ]
+   }
+  ],
+  "entity_kind": [
+   {
+    "key": "hand_left",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Visible throughout.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:hand_left",
+    "kind": {
+     "availability": "known",
+     "value": "agent"
+    }
+   },
+   {
+    "key": "hand_right",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Visible throughout.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:hand_right",
+    "kind": {
+     "availability": "known",
+     "value": "agent"
+    }
+   },
+   {
+    "key": "cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Visible throughout.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:cloth_001",
+    "kind": {
+     "availability": "known",
+     "value": "physical_object"
+    }
+   },
+   {
+    "key": "shelf_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Visible throughout.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:shelf_001",
+    "kind": {
+     "availability": "known",
+     "value": "physical_object"
+    }
+   },
+   {
+    "key": "main_agent",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "Visible throughout.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:main_agent",
+    "kind": {
+     "availability": "known",
+     "value": "agent"
+    }
+   }
+  ],
+  "environment": [
+   {
+    "key": "room_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "A table and shelf in an enclosed room.",
+      "modality": "rgb"
+     }
+    ],
+    "interval": {
+     "start_s": 0.0,
+     "end_s": 15.0
+    },
+    "indoor_outdoor": {
+     "availability": "known",
+     "value": "indoor"
+    },
+    "setting": {
+     "availability": "unknown",
+     "value": null,
+     "reason": "Home or workplace is not established."
+    },
+    "room_area": {
+     "availability": "known",
+     "value": "workshop"
+    }
+   }
+  ],
+  "domain": [
+   {
+    "key": "organization_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "The person folds and stores a cloth.",
+      "modality": "rgb"
+     }
+    ],
+    "domains": {
+     "availability": "known",
+     "value": [
+      "home_organization"
+     ]
+    }
+   }
+  ],
+  "activity_tags": [
+   {
+    "key": "activity_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "The person folds and places the cloth.",
+      "modality": "rgb"
+     }
+    ],
+    "interval": {
+     "start_s": 0.0,
+     "end_s": 15.0
+    },
+    "tags": {
+     "availability": "known",
+     "value": [
+      "object_interaction"
+     ]
+    }
+   }
+  ],
+  "entity_description": [
+   {
+    "key": "cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "A blue cloth.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:cloth_001",
+    "class_id": {
+     "availability": "known",
+     "value": "fabric"
+    },
+    "attributes": {
+     "color": {
+      "availability": "known",
+      "value": [
+       "blue"
+      ]
+     },
+     "material": {
+      "availability": "known",
+      "value": [
+       "fabric"
+      ]
+     },
+     "size": {
+      "availability": "known",
+      "value": "one_hand"
+     }
+    }
+   },
+   {
+    "key": "hand_right",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "The wearer's right hand.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:hand_right",
+    "class_id": {
+     "availability": "known",
+     "value": "hand"
+    },
+    "attributes": {}
+   },
+   {
+    "key": "hand_left",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "The wearer's left hand.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:hand_left",
+    "class_id": {
+     "availability": "known",
+     "value": "hand"
+    },
+    "attributes": {}
+   },
+   {
+    "key": "main_agent",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 15.0
+      },
+      "observation": "The wearer's arms are in view.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:main_agent",
+    "class_id": {
+     "availability": "known",
+     "value": "person"
+    },
+    "attributes": {}
+   }
+  ],
+  "entity_condition": [
+   {
+    "key": "cloth_shape_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 7.0,
+       "end_s": 15.0
+      },
+      "observation": "Overlapping layers stay doubled over.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:cloth_001",
+    "property": "shape",
+    "interval": {
+     "start_s": 7.0,
+     "end_s": 15.0
+    },
+    "state": {
+     "availability": "known",
+     "value": "folded"
+    },
+    "inspected_region": "whole"
+   }
+  ],
+  "spatial_relations": [
+   {
+    "key": "right_hand_touches_cloth",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 12.0
+      },
+      "observation": "The right fingers hold the cloth edge.",
+      "modality": "rgb"
+     }
+    ],
+    "relation_type": "topological_functional",
+    "subject_ref": "entity_tracks:hand_right",
+    "object_ref": "entity_tracks:cloth_001",
+    "interval": {
+     "start_s": 0.0,
+     "end_s": 12.0
+    },
+    "relation": {
+     "availability": "known",
+     "value": "touching"
+    },
+    "subject_contact_region": {
+     "availability": "known",
+     "value": "fingers_only"
+    },
+    "object_contact_region": {
+     "availability": "known",
+     "value": "edge"
+    }
+   },
+   {
+    "key": "cloth_on_shelf",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 12.0,
+       "end_s": 15.0
+      },
+      "observation": "The cloth rests on the shelf.",
+      "modality": "rgb"
+     }
+    ],
+    "relation_type": "topological_functional",
+    "subject_ref": "entity_tracks:cloth_001",
+    "object_ref": "entity_tracks:shelf_001",
+    "interval": {
+     "start_s": 12.0,
+     "end_s": 15.0
+    },
+    "relation": {
+     "availability": "known",
+     "value": "on"
+    },
+    "subject_contact_region": {
+     "availability": "known",
+     "value": "bottom"
+    },
+    "object_contact_region": {
+     "availability": "known",
+     "value": "top"
+    }
+   }
+  ],
+  "object_motion": [
+   {
+    "key": "cloth_lift_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 10.0
+      },
+      "observation": "The cloth rises off the table.",
+      "modality": "rgb"
+     }
+    ],
+    "entity_ref": "entity_tracks:cloth_001",
+    "interval": {
+     "start_s": 8.0,
+     "end_s": 10.0
+    },
+    "type": {
+     "availability": "known",
+     "value": "translate"
+    },
+    "direction": {
+     "availability": "known",
+     "value": "up"
+    }
+   }
+  ],
+  "hand_contact": [
+   {
+    "key": "right_hand_cloth_pinch",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 12.0
+      },
+      "observation": "Thumb and index pads close on the cloth.",
+      "modality": "rgb"
+     }
+    ],
+    "spatial_relation_ref": "spatial_relations:right_hand_touches_cloth",
+    "grasp_type": {
+     "availability": "known",
+     "value": "pinch"
+    },
+    "contact_type": {
+     "availability": "known",
+     "value": "grasping"
+    }
+   }
+  ],
+  "actions": [
+   {
+    "key": "fold_cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 8.0
+      },
+      "observation": "One half is brought over the other.",
+      "modality": "rgb"
+     }
+    ],
+    "interval": {
+     "start_s": 0.0,
+     "end_s": 8.0
+    },
+    "description": {
+     "availability": "known",
+     "value": "The person folds the cloth on the table."
+    },
+    "participants": [
+     {
+      "entity_ref": "entity_tracks:hand_right",
+      "role": "actor"
+     },
+     {
+      "entity_ref": "entity_tracks:cloth_001",
+      "role": "target"
+     }
+    ],
+    "reset_assessment": {
+     "reversibility": {
+      "availability": "known",
+      "value": "reversible"
+     },
+     "initial_state": "The cloth lies flat.",
+     "conditions": [
+      "The cloth stays intact."
+     ]
+    }
+   },
+   {
+    "key": "place_cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 14.0
+      },
+      "observation": "The cloth moves to the shelf.",
+      "modality": "rgb"
+     }
+    ],
+    "interval": {
+     "start_s": 8.0,
+     "end_s": 14.0
+    },
+    "description": {
+     "availability": "known",
+     "value": "The person puts the cloth on the shelf."
+    },
+    "participants": [
+     {
+      "entity_ref": "entity_tracks:hand_right",
+      "role": "actor"
+     },
+     {
+      "entity_ref": "entity_tracks:cloth_001",
+      "role": "target"
+     }
+    ],
+    "reset_assessment": {
+     "reversibility": {
+      "availability": "known",
+      "value": "reversible"
+     },
+     "initial_state": "The cloth is on the table.",
+     "conditions": [
+      "The cloth stays intact."
+     ]
+    }
+   }
+  ],
+  "lineage": [],
+  "hand_role": [
+   {
+    "key": "fold_right_hand_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 8.0
+      },
+      "observation": "Only the right hand folds the cloth.",
+      "modality": "rgb"
+     }
+    ],
+    "action_ref": "actions:fold_cloth_001",
+    "hand_ref": "entity_tracks:hand_right",
+    "interval": {
+     "start_s": 0.0,
+     "end_s": 8.0
+    },
+    "role": {
+     "availability": "known",
+     "value": "manipulator"
+    },
+    "coordination": {
+     "availability": "known",
+     "value": "unimanual"
+    }
+   }
+  ],
+  "task_nodes": [
+   {
+    "key": "store_cloth_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 14.0
+      },
+      "observation": "The cloth is folded, then shelved.",
+      "modality": "rgb"
+     }
+    ],
+    "level": "task",
+    "description": {
+     "availability": "known",
+     "value": "Fold the cloth and store it on the shelf."
+    },
+    "objective": {
+     "availability": "known",
+     "value": "The folded cloth rests on the shelf."
+    },
+    "criteria": [
+     {
+      "key": "folded_on_shelf",
+      "description": "The cloth is folded and on the shelf.",
+      "source": "Annotation rubric."
+     }
+    ]
+   },
+   {
+    "key": "fold_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 0.0,
+       "end_s": 8.0
+      },
+      "observation": "The cloth is folded.",
+      "modality": "rgb"
+     }
+    ],
+    "level": "subtask",
+    "description": {
+     "availability": "known",
+     "value": "Fold the cloth."
+    },
+    "action_refs": [
+     "actions:fold_cloth_001"
+    ],
+    "objective": {
+     "availability": "known",
+     "value": "The cloth holds a fold."
+    },
+    "criteria": [
+     {
+      "key": "overlapping_layers",
+      "description": "The cloth has overlapping layers.",
+      "source": "Annotation rubric."
+     }
+    ]
+   },
+   {
+    "key": "place_001",
+    "evidence": [
+     {
+      "interval": {
+       "start_s": 8.0,
+       "end_s": 14.0
+      },
+      "observation": "The cloth is placed on the shelf.",
+      "modality": "rgb"
+     }
+    ],
+    "level": "subtask",
+    "description": {
+     "availability": "known",
+     "value": "Put the cloth on the shelf."
+    },
+    "action_refs": [
+     "actions:place_cloth_001"
+    ],
+    "objective": {
+     "availability": "known",
+     "value": "The cloth rests on the shelf unsupported."
+    },
+    "criteria": [
+     {
+      "key": "supported_after_release",
+      "description": "The shelf supports the released cloth.",
+      "source": "Annotation rubric."
+     }
+    ]
+   }
+  ],
+  "outcome": [
+   {
+    "key": "store_cloth_001_outcome",
+    "target_ref": "task_nodes:store_cloth_001",
+    "criteria_result": [
+     {
+      "criterion_key": "folded_on_shelf",
+      "result": "met",
+      "reason": "Observed at the end of the clip.",
+      "evidence": [
+       {
+        "interval": {
+         "start_s": 14.0,
+         "end_s": 15.0
+        },
+        "observation": "The folded cloth sits on the shelf.",
+        "modality": "rgb"
+       }
+      ]
+     }
+    ],
+    "outcome": {
+     "availability": "known",
+     "value": "achieved"
+    }
+   },
+   {
+    "key": "fold_001_outcome",
+    "target_ref": "task_nodes:fold_001",
+    "criteria_result": [
+     {
+      "criterion_key": "overlapping_layers",
+      "result": "met",
+      "reason": "Observed at the end of the clip.",
+      "evidence": [
+       {
+        "interval": {
+         "start_s": 14.0,
+         "end_s": 15.0
+        },
+        "observation": "The folded cloth sits on the shelf.",
+        "modality": "rgb"
+       }
+      ]
+     }
+    ],
+    "outcome": {
+     "availability": "known",
+     "value": "achieved"
+    }
+   },
+   {
+    "key": "place_001_outcome",
+    "target_ref": "task_nodes:place_001",
+    "criteria_result": [
+     {
+      "criterion_key": "supported_after_release",
+      "result": "met",
+      "reason": "Observed at the end of the clip.",
+      "evidence": [
+       {
+        "interval": {
+         "start_s": 14.0,
+         "end_s": 15.0
+        },
+        "observation": "The folded cloth sits on the shelf.",
+        "modality": "rgb"
+       }
+      ]
+     }
+    ],
+    "outcome": {
+     "availability": "known",
+     "value": "achieved"
+    }
+   }
+  ],
+  "action_rationale": [
+   {
+    "key": "fold_cloth_001",
+    "action_ref": "actions:fold_cloth_001",
+    "criterion_keys": [
+     "overlapping_layers"
+    ],
+    "rationale": {
+     "availability": "known",
+     "value": "Folding gives the cloth its stored shape."
+    }
+   },
+   {
+    "key": "place_cloth_001",
+    "action_ref": "actions:place_cloth_001",
+    "criterion_keys": [
+     "supported_after_release"
+    ],
+    "rationale": {
+     "availability": "known",
+     "value": "Placing the cloth puts it where it is stored."
+    }
+   }
+  ],
+  "caption": [
+   {
+    "text": "The wearer folds a blue cloth on a table with the right hand, lifts it, and leaves it folded on a shelf."
+   }
+  ]
+ }
+}

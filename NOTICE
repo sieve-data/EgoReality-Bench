@@ -1,0 +1,10 @@
+EgoReality-Bench
+Copyright 2026 Sieve
+
+The code, documentation, configurations and tests outside data/ are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+The materials under data/ are licensed separately under Creative Commons
+Attribution-NonCommercial 4.0 International. See data/LICENSE.
+
+Third-party dependencies retain their respective licenses.

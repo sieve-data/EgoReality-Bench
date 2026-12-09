@@ -1,0 +1,219 @@
+{
+  "description": "Eight full-length benchmark examples with complete ground-truth annotations.",
+  "path_base": "Paths are relative to this manifest.",
+  "timebase": "All annotation and focus times are seconds from the start of the full video.",
+  "clips": [
+    {
+      "sample_id": "01-hidden-property",
+      "category": "Hidden property",
+      "asset_id": "clip_0134119a0798",
+      "video_path": "videos/01-hidden-property.mp4",
+      "annotation_path": "annotations/clip_0134119a0798.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 120.006
+      },
+      "focus_intervals": [
+        {
+          "start_s": 44.5,
+          "end_s": 50.0
+        }
+      ],
+      "example": "Lifts the joined pole and tests the joint by holding both sections.",
+      "why": "The wearer checks for looseness by feel after tightening the collar. The grip on both sections makes the check visible.",
+      "video_sha256": "d4634f7de91a80aa801cee4e10c1d64a5cf6b52db5fee2f43aa136dbec9deff6",
+      "annotation_sha256": "ed2ee0bdd49af3da56ddd945b9035b9746d1639b3baa0d429af90e0c5cba6222",
+      "annotation_records_sha256": "54153176271db8b2318fc0aa211ec9465c8c3975422d016d990a0068217fad93",
+      "video_bytes": 32018036,
+      "video_duration_s": 120.00598299561781,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "02-precision-target",
+      "category": "Precision target",
+      "asset_id": "clip_16caf1060596",
+      "video_path": "videos/02-precision-target.mp4",
+      "annotation_path": "annotations/clip_16caf1060596.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 120.01
+      },
+      "focus_intervals": [
+        {
+          "start_s": 32.42,
+          "end_s": 38.3
+        }
+      ],
+      "example": "Places dough portions in the remaining gaps on the baking tray.",
+      "why": "The visible rows provide targets for each placement.",
+      "video_sha256": "bb0cc99823f4600fa821dce4248304d8c14e0f874c7629d1d572a86a1bcd66f3",
+      "annotation_sha256": "a2e3232336c5f7f6c40f21df0fbac650274a19ce0caf1c26a0cb7dfa48f147cd",
+      "annotation_records_sha256": "3226408829c5609ee164ca2f72780f8c42ea1285744cee128c5774867ba6038c",
+      "video_bytes": 39651399,
+      "video_duration_s": 120.01020761501044,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "03-obstacle-precondition",
+      "category": "Obstacle / precondition",
+      "asset_id": "clip_d7915d338a18",
+      "video_path": "videos/03-obstacle-precondition.mp4",
+      "annotation_path": "annotations/clip_d7915d338a18.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 120
+      },
+      "focus_intervals": [
+        {
+          "start_s": 41.7,
+          "end_s": 50.6
+        }
+      ],
+      "example": "Unzips the duvet cover and reaches inside to adjust the insert.",
+      "why": "Opening the cover gives the wearer access to the insert.",
+      "video_sha256": "94486c7641d7d16fa7858804c86c86d8bb7d501ebd4b6d72ee8ce4789c23a8ce",
+      "annotation_sha256": "54f93510c4e2f21f728f1173d84786840dcf36bc836f1fccbd610407dda09671",
+      "annotation_records_sha256": "b2464c2c90b3dff946fa48d76a1e5f930ea9d37ba5bcb91e875f3aa6af7e696b",
+      "video_bytes": 37321149,
+      "video_duration_s": 120.00034416228937,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "04-safety",
+      "category": "Safety",
+      "asset_id": "clip_d2e74111c776",
+      "video_path": "videos/04-safety.mp4",
+      "annotation_path": "annotations/clip_d2e74111c776.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 119.984
+      },
+      "focus_intervals": [
+        {
+          "start_s": 50.9,
+          "end_s": 56.8
+        }
+      ],
+      "example": "Moves two loose offcuts aside with a foot before walking past.",
+      "why": "The offcuts are in the walking path. Moving them aside clears a trip hazard while both hands are occupied.",
+      "video_sha256": "eaa054a4e0f946abe5ae947d511b433a14133d29ed8a11005d76ec3db55679b8",
+      "annotation_sha256": "f82020411fa369c13316cd2be044cc49d4fbe3abaf6609820e7d3a187a2446d6",
+      "annotation_records_sha256": "414392733cb5885c7ad817b770c24936802fed5f7421b056b11cd7975b98994e",
+      "video_bytes": 36236689,
+      "video_duration_s": 119.98447920798567,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "05-containment",
+      "category": "Containment",
+      "asset_id": "clip_706d6f18928b",
+      "video_path": "videos/05-containment.mp4",
+      "annotation_path": "annotations/clip_706d6f18928b.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 120.001
+      },
+      "focus_intervals": [
+        {
+          "start_s": 7.22,
+          "end_s": 10.7
+        }
+      ],
+      "example": "Carries a handful of soil over the bucket rim and releases it.",
+      "why": "The hand opens over the bucket so the soil falls inside.",
+      "video_sha256": "5f5d035e77a4cbb36a09c56908c6c1491fc338886a6f947ad0c1285e584a06b3",
+      "annotation_sha256": "274a87507b5372ddcbd7298aa9d0c491856ba653f0c72e253da6ed40e2e0029f",
+      "annotation_records_sha256": "6b386b46ba25c0b4fcdc924cfed9b1024eca34b475224728a07bc73b07a7b601",
+      "video_bytes": 36665459,
+      "video_duration_s": 120.00089923647624,
+      "video_width": 608,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "06-state-readiness",
+      "category": "State / readiness",
+      "asset_id": "clip_77c40ad6cfe7",
+      "video_path": "videos/06-state-readiness.mp4",
+      "annotation_path": "annotations/clip_77c40ad6cfe7.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 119.987
+      },
+      "focus_intervals": [
+        {
+          "start_s": 87.75,
+          "end_s": 100.5
+        }
+      ],
+      "example": "Installs the phone battery, then checks whether the display comes on.",
+      "why": "The lit display provides a visible check that the phone powers up.",
+      "video_sha256": "ef31628a2d59c08ebe7dede784c86e91ddaaf7e0049474f9736e483901256d4f",
+      "annotation_sha256": "df7666e6eb02f944e716a4b49168bb5781b7a278f02fb7b6d074acf5ceda4f36",
+      "annotation_records_sha256": "462fd4a0dc79e9e54aba4e8215ff48a48ba21338c1bec7c885739bd978f19443",
+      "video_bytes": 35500363,
+      "video_duration_s": 119.9872772530913,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "07-downstream-use",
+      "category": "Downstream use",
+      "asset_id": "clip_b908b2980dba",
+      "video_path": "videos/07-downstream-use.mp4",
+      "annotation_path": "annotations/clip_b908b2980dba.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 120.015
+      },
+      "focus_intervals": [
+        {
+          "start_s": 58.9,
+          "end_s": 60.4
+        },
+        {
+          "start_s": 73.55,
+          "end_s": 77.8
+        }
+      ],
+      "example": "Sets the wipe on the fan base, then retrieves it to clean around the shaft.",
+      "why": "The same wipe is visibly used again after the retaining ring is fitted.",
+      "video_sha256": "0d2e08a7a58f802ae6864cdfee4d0891297d76e209d1c851df29ca419bb8c8e7",
+      "annotation_sha256": "5c4b820f316a2c2c7060d447b9bfbab005840d3c29c72202eb9308ce9039c308",
+      "annotation_records_sha256": "726e61eb051c88a16a34d085f5a191e76556f83ba76e8e987970f57494659be9",
+      "video_bytes": 41465630,
+      "video_duration_s": 120.01549404190285,
+      "video_width": 1920,
+      "video_height": 1080
+    },
+    {
+      "sample_id": "08-arbitrary-control",
+      "category": "Arbitrary (control)",
+      "asset_id": "clip_06915d560b13",
+      "video_path": "videos/08-arbitrary-control.mp4",
+      "annotation_path": "annotations/clip_06915d560b13.json",
+      "source_interval": {
+        "start_s": 0,
+        "end_s": 119.999
+      },
+      "focus_intervals": [
+        {
+          "start_s": 75.5,
+          "end_s": 78.72
+        }
+      ],
+      "example": "Shifts the scrub pads on the sink ledge.",
+      "why": "The movement is visible, but the footage gives no clear reason for shifting the pads.",
+      "video_sha256": "1a5f994911e0e25de58b7f264887d2295de9c45a0047ae66cb133d1b33696d6b",
+      "annotation_sha256": "cf6ff3fe5889877378a969826f5315d07e71785ef165b5344ee59e1616462914",
+      "annotation_records_sha256": "5fdd613cd374a514e53f901b7f9d823685bdad5759198bf76e3ca12c9b934cfe",
+      "video_bytes": 40602212,
+      "video_duration_s": 119.99885610984163,
+      "video_width": 1920,
+      "video_height": 1080
+    }
+  ]
+}

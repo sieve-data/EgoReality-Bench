@@ -1,0 +1,19 @@
+{
+  "name": "gemini-robotics-er-2",
+  "route": "vertex",
+  "model": "gemini-robotics-er-2-preview",
+  "max_output_tokens": 65536,
+  "low_res_media": true,
+  "request_timeout_s": 1800,
+  "max_repair_rounds": 5,
+  "max_rounds_with_progress": 8,
+  "unreadable_answer_feedback": true,
+  "fresh_starts": 2,
+  "pricing": {
+    "input_per_million": 2.0,
+    "output_per_million": 10.0,
+    "source": "Cloud Billing Catalog, Vertex AI (C7E2-9256-1C43): Gemini Robotics ER 2 Global Online input/output SKUs. Implicit cache reads: 'Gemini Robotics ER 2 Global {Text,Image} Input Caching Online' $2e-7/token.",
+    "checked": "2026-11-19",
+    "cached_input_per_million": 0.2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "grok-4-7",
+  "route": "openrouter",
+  "model": "x-ai/grok-4.7",
+  "max_output_tokens": 450000,
+  "provider_order": [
+    "xai"
+  ],
+  "request_timeout_s": 3600,
+  "max_repair_rounds": 5,
+  "max_rounds_with_progress": 8,
+  "unreadable_answer_feedback": true,
+  "fresh_starts": 2,
+  "pricing": {
+    "input_per_million": 2.0,
+    "output_per_million": 6.0,
+    "long_context_above_input_tokens": 200000,
+    "long_context_input_per_million": 4.0,
+    "long_context_output_per_million": 12.0,
+    "source": "OpenRouter models API (x-ai/grok-4.7). Cache read $0.50 (OpenRouter input_cache_read); OpenRouter's reported charge is used when present.",
+    "checked": "2026-11-19",
+    "cached_input_per_million": 0.5
+  }
+}
