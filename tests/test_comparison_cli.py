@@ -62,9 +62,16 @@ def test_end_to_end_multiplies_content_by_record_matching(tmp_path):
             }
         },
     }
+    # Records matched but no label scored: content undefined, field left out.
     clip["fields"]["lineage"] = {
         "coverage": {"hit": 1, "total": 4},
         "prediction_match_rate": {"hit": 1, "total": 1},
+        "labels": {},
+    }
+    # Nothing matched and no label scored: zero, whatever the content.
+    clip["fields"]["entity_condition"] = {
+        "coverage": {"hit": 0, "total": 1},
+        "prediction_match_rate": {"hit": 0, "total": 1},
         "labels": {},
     }
     (tmp_path / "run" / "clips.jsonl").write_text(json.dumps(clip) + "\n")
@@ -76,16 +83,55 @@ def test_end_to_end_multiplies_content_by_record_matching(tmp_path):
     assert fields["hand_role"] == pytest.approx(0)
     # No record matching: content only.
     assert fields["environment"] == pytest.approx(0.75)
-    # No label subfields: record matching only.
-    assert fields["lineage"] == pytest.approx(2 * 0.25 / 1.25)
+    assert "lineage" not in fields
+    assert fields["entity_condition"] == 0
     assert "domain" not in fields  # nothing to score
-    assert e2e["groups"]["what"] == pytest.approx(
-        (content * 0.5 + 0.75 + 2 * 0.25 / 1.25) / 3
-    )
+    assert e2e["groups"]["what"] == pytest.approx((content * 0.5 + 0.75 + 0) / 3)
     assert e2e["f1"] == pytest.approx(
         (e2e["groups"]["what"] + e2e["groups"]["how"] + e2e["groups"]["why"]) / 3
     )
     assert field_end_to_end({}, "actions") is None
+
+
+def test_end_to_end_on_evaluator_output_without_scored_labels(tmp_path):
+    """Real evaluator output: a condition whose state is unknown on both sides
+    has matched records but no scored label. Matched, it is left out instead
+    of scoring perfect content; with its entity unmatched it scores zero."""
+    from ego_taxonomy_eval_support import raw_clip
+    from test_evaluator import _evaluate
+
+    def unknown_state(raw):
+        raw["entity_condition"][0]["state"] = {
+            "availability": "unknown",
+            "value": None,
+            "reason": "The layers are hidden under the hand.",
+        }
+        return raw
+
+    renamed = unknown_state(raw_clip())
+    for entity in renamed["entity_tracks"]:
+        if entity["key"] == "cloth_001":
+            entity["name"] = "towel"  # the scripted judge matches entities by name
+    cases = {
+        "matched": unknown_state(raw_clip()),
+        "unmatched": renamed,
+    }
+    for name, prediction in cases.items():
+        result = _evaluate(unknown_state(raw_clip()), prediction).to_json()
+        condition = result["fields"]["entity_condition"]
+        assert not any(
+            (values.get(side) or {}).get("total")
+            for values in condition["labels"].values()
+            for side in ("recall", "precision")
+        )
+        run = tmp_path / name
+        run.mkdir()
+        (run / "clips.jsonl").write_text(json.dumps(result) + "\n")
+    matched = run_scores(tmp_path / "matched")["end_to_end"]["fields"]
+    assert "entity_condition" not in matched
+    assert matched["entity_kind"] == pytest.approx(1)
+    unmatched = run_scores(tmp_path / "unmatched")["end_to_end"]["fields"]
+    assert unmatched["entity_condition"] == 0
 
 
 def test_compare_reports_and_ranks_by_end_to_end(tmp_path):
