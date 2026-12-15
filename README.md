@@ -126,7 +126,9 @@ See the [generation guide](src/egoreality/generation/README.md) for repairs and 
 
 The [model comparison guide](docs/comparison.md) covers `prepare-references`,
 `evaluate`, and `compare`: one CLI for shared reference facts, scoring, and
-comparison tables across repeated runs.
+comparison tables across repeated runs. `compare` ranks models by end-to-end
+label F1, the score in the benchmark report; see the guide for how it differs
+from the matched-content label scores shown beside it.
 Eight full videos and their annotations are included under `data/examples`.
 The full benchmark dataset, credentials, and result caches are not bundled.
 

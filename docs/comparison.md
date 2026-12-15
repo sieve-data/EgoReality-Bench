@@ -79,9 +79,31 @@ set; mismatched sets, missing selected clips, duplicate clip records, unmatched
 globs, and empty results cause an error. The output reports run and clip counts.
 
 Within each run, the command pools hit and total counts across clips before
-averaging subfield recall and precision. It computes F1 for each run and then
-averages those F1 scores across repeated runs. The table reports label recall,
-precision, F1, F1 population standard deviation, coverage, and what/how/why F1.
-Coverage is the mean over fields. Missing group metrics appear as a dash (null
-in JSON); zero recall and precision produce zero F1. `--output-json` optionally
-saves the metrics and compared clip IDs alongside the printed table.
+computing any score, then averages each score across repeated runs and reports
+its population standard deviation. Rows are ranked by end-to-end label F1.
+
+**End-to-end label F1** is the label score in the EgoReality-Bench report. For
+each field:
+
+1. Average its subfields' recall and precision, giving each subfield equal
+   weight, and take their F1: matched-content F1.
+2. Take the F1 of the field's coverage (reference records matched) and
+   prediction match rate (predicted records matched): record-matching F1.
+3. Multiply the two.
+
+Fields without record matching (`environment`, `domain`, `activity_tags`)
+score content only; `lineage`, which has no label subfields, scores record
+matching only. When only one side has records, the missing rate counts as zero;
+a field with nothing to score in the selected clips is left out. Each category
+(what, how, why) is the mean of its fields, and the overall score is the mean of
+the three categories.
+
+**Matched-content label scores** average recall and precision over every
+subfield of every field, then take F1. They score only records inside matched
+scopes, so unmatched records do not lower them; coverage, the mean over fields
+of the share of reference records matched, is reported beside them.
+
+Missing group metrics appear as a dash (null in JSON); zero recall and
+precision produce zero F1. `--output-json` optionally saves the metrics, with
+per-field end-to-end scores under `end_to_end.fields`, and the compared clip
+IDs alongside the printed table.
