@@ -1,4 +1,12 @@
-"""Aggregate saved evaluator results across clips and repeated model runs."""
+"""Aggregate saved evaluator results across clips and repeated model runs.
+
+Two label scores are reported. End-to-end label F1 is the headline score in the
+EgoReality-Bench report: per field, matched-content F1 (from the mean of its
+subfields' pooled recall and precision) times record-matching F1 (from pooled
+coverage and prediction match rate); fields are averaged within each category
+and the overall score is the mean of the what/how/why categories. Matched-content
+label F1 averages every subfield's recall and precision across all fields and
+ignores unmatched records."""
 
 import argparse
 import glob
@@ -50,10 +58,11 @@ def run_scores(run: Path, keep: set[str] | None = None) -> dict:
                 continue
             evaluated.add(clip_id)
             for field, scores in clip["fields"].items():
-                coverage = scores.get("coverage")
-                if coverage and coverage.get("total"):
-                    counts[field, "coverage"][0] += coverage["hit"]
-                    counts[field, "coverage"][1] += coverage["total"]
+                for name in ("coverage", "prediction_match_rate"):
+                    metric = scores.get(name)
+                    if metric and metric.get("total"):
+                        counts[field, name][0] += metric["hit"]
+                        counts[field, name][1] += metric["total"]
                 for label, values in (scores.get("labels") or {}).items():
                     for direction in ("recall", "precision"):
                         metric = values.get(direction)
@@ -88,9 +97,69 @@ def run_scores(run: Path, keep: set[str] | None = None) -> dict:
         )
     if result["all"] is None:
         raise ValueError(f"{run}: no label recall/precision scores")
-    coverage = [v for k, v in values.items() if len(k) == 2]
+    coverage = [v for k, v in values.items() if len(k) == 2 and k[1] == "coverage"]
     result["coverage"] = statistics.mean(coverage) if coverage else None
+    result["end_to_end"] = end_to_end(counts)
     return result
+
+
+def field_end_to_end(counts: dict, field: str) -> float | None:
+    """Matched-content F1 times record-matching F1 for one field, from pooled
+    counts; None when the selected clips give the field nothing to score.
+
+    Fields without record matching (environment, domain, activity_tags) score
+    content only. Fields without label subfields (lineage) score record matching
+    only. When only one side has records, the missing side scores zero."""
+
+    def ratios(direction: str) -> list[float]:
+        return [
+            hit / total
+            for key, (hit, total) in counts.items()
+            if len(key) == 3 and key[0] == field and key[2] == direction and total
+        ]
+
+    def ratio(name: str) -> float | None:
+        hit, total = counts.get((field, name), (0.0, 0.0))
+        return hit / total if total else None
+
+    recall, precision = ratios("recall"), ratios("precision")
+    coverage, match = ratio("coverage"), ratio("prediction_match_rate")
+    labelled = bool(recall or precision)
+    matched = coverage is not None or match is not None
+    if not labelled and not matched:
+        return None
+    content = (
+        f1(
+            statistics.mean(recall) if recall else 0.0,
+            statistics.mean(precision) if precision else 0.0,
+        )
+        if labelled
+        else 1.0
+    )
+    matching = f1(coverage or 0.0, match or 0.0) if matched else 1.0
+    return content * matching
+
+
+def end_to_end(counts: dict) -> dict:
+    fields = {
+        field: score
+        for field in sum(GROUPS.values(), [])
+        if (score := field_end_to_end(counts, field)) is not None
+    }
+    groups = {
+        group: statistics.mean(fields[f] for f in names if f in fields)
+        if any(f in fields for f in names)
+        else None
+        for group, names in GROUPS.items()
+    }
+    present = [v for v in groups.values() if v is not None]
+    if not present:
+        raise ValueError("no end-to-end label scores")
+    return {
+        "f1": statistics.mean(present),
+        "groups": groups,
+        "fields": fields,
+    }
 
 
 def compare(specifications: list[str], keep: set[str] | None = None) -> list[dict]:
@@ -114,8 +183,26 @@ def compare(specifications: list[str], keep: set[str] | None = None) -> list[dic
                 raise ValueError(
                     "runs have different evaluable clip sets; select a common set with --clips"
                 )
+        e2e = [r["end_to_end"] for r in runs]
         row = {
             "label": label,
+            "end_to_end": {
+                "f1": statistics.mean(r["f1"] for r in e2e),
+                "f1_stddev": statistics.pstdev(r["f1"] for r in e2e),
+                "groups": {
+                    group: (
+                        statistics.mean(r["groups"][group] for r in e2e)
+                        if all(r["groups"][group] is not None for r in e2e)
+                        else None
+                    )
+                    for group in GROUPS
+                },
+                "fields": {
+                    field: statistics.mean(r["fields"][field] for r in e2e)
+                    for field in sum(GROUPS.values(), [])
+                    if all(field in r["fields"] for r in e2e)
+                },
+            },
             "recall": statistics.mean(r["all"]["recall"] for r in runs),
             "precision": statistics.mean(r["all"]["precision"] for r in runs),
             "f1": statistics.mean(r["all"]["f1"] for r in runs),
@@ -138,7 +225,7 @@ def compare(specifications: list[str], keep: set[str] | None = None) -> list[dic
             "run_paths": [r["path"] for r in runs],
         }
         table.append(row)
-    return sorted(table, key=lambda row: (-row["f1"], row["label"]))
+    return sorted(table, key=lambda row: (-row["end_to_end"]["f1"], row["label"]))
 
 
 def render(rows: list[dict]) -> str:
@@ -146,16 +233,23 @@ def render(rows: list[dict]) -> str:
         return f"{100 * value:.1f}" if value is not None else "—"
 
     lines = [
-        f"{'model':30s} {'L-rec':>6} {'L-prec':>6} {'F1':>6} {'±F1':>6} {'cover':>6} | {'what F1':>7} {'how F1':>6} {'why F1':>6}"
+        f"{'':30s} {'end-to-end label F1':^41s} | {'matched-content label scores':^34s}",
+        f"{'model':30s} {'F1':>6} {'±F1':>6} {'what':>6} {'how':>6} {'why':>6}       | "
+        f"{'L-rec':>6} {'L-prec':>6} {'F1':>6} {'±F1':>6} {'cover':>6}",
     ]
     for row in rows:
-        metrics = " ".join(
+        e2e = row["end_to_end"]
+        headline = " ".join(
+            [f"{percent(e2e[k]):>6}" for k in ("f1", "f1_stddev")]
+            + [f"{percent(e2e['groups'][k]):>6}" for k in GROUPS]
+        )
+        content = " ".join(
             f"{percent(row[k]):>6}"
             for k in ("recall", "precision", "f1", "f1_stddev", "coverage")
         )
-        groups = " ".join(f"{percent(row['groups'][k]):>7}" for k in GROUPS)
         lines.append(
-            f"{row['label']:30s} {metrics} | {groups}  (runs {row['runs']}, clips {len(row['clips'])})"
+            f"{row['label']:30s} {headline}       | {content}"
+            f"  (runs {row['runs']}, clips {len(row['clips'])})"
         )
     return "\n".join(lines)
 

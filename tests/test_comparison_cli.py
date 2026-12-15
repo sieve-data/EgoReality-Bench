@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from egoreality.cli import main
-from egoreality.comparison import compare, run_scores
+from egoreality.comparison import compare, field_end_to_end, run_scores
 from egoreality.evaluator import references
 from egoreality.evaluator.units import text_key
 
@@ -44,6 +44,68 @@ def test_compare_pools_counts_then_averages_run_f1(tmp_path):
     assert row["clips"] == ["a", "b"]
     (subset,) = compare([f"model={tmp_path}/*"], {"b"})
     assert subset["f1"] == pytest.approx((1 + 2 * 0.1 / 1.1) / 2)
+
+
+def test_end_to_end_multiplies_content_by_record_matching(tmp_path):
+    # actions / hand_role / task_nodes: coverage = recall; match rate defaults to absent.
+    write_run(tmp_path / "run", [("a", 0.5, 1, 10)])
+    rows = (tmp_path / "run" / "clips.jsonl").read_text().splitlines()
+    clip = json.loads(rows[0])
+    clip["fields"]["actions"]["prediction_match_rate"] = {"hit": 1, "total": 2}
+    clip["fields"]["environment"] = {
+        "coverage": None,
+        "prediction_match_rate": None,
+        "labels": {
+            "setting": {
+                "recall": {"hit": 3, "total": 4},
+                "precision": {"hit": 3, "total": 4},
+            }
+        },
+    }
+    clip["fields"]["lineage"] = {
+        "coverage": {"hit": 1, "total": 4},
+        "prediction_match_rate": {"hit": 1, "total": 1},
+        "labels": {},
+    }
+    (tmp_path / "run" / "clips.jsonl").write_text(json.dumps(clip) + "\n")
+    content = 2 * 0.5 / 1.5
+    e2e = run_scores(tmp_path / "run")["end_to_end"]
+    fields = e2e["fields"]
+    assert fields["actions"] == pytest.approx(content * 0.5)  # f1(0.5, 0.5)
+    # No prediction_match_rate: the missing side counts as zero.
+    assert fields["hand_role"] == pytest.approx(0)
+    # No record matching: content only.
+    assert fields["environment"] == pytest.approx(0.75)
+    # No label subfields: record matching only.
+    assert fields["lineage"] == pytest.approx(2 * 0.25 / 1.25)
+    assert "domain" not in fields  # nothing to score
+    assert e2e["groups"]["what"] == pytest.approx(
+        (content * 0.5 + 0.75 + 2 * 0.25 / 1.25) / 3
+    )
+    assert e2e["f1"] == pytest.approx(
+        (e2e["groups"]["what"] + e2e["groups"]["how"] + e2e["groups"]["why"]) / 3
+    )
+    assert field_end_to_end({}, "actions") is None
+
+
+def test_compare_reports_and_ranks_by_end_to_end(tmp_path):
+    for name, recall in (("strong", 1.0), ("weak", 0.5)):
+        write_run(tmp_path / name / "run", [("a", recall, 1, 10)])
+        path = tmp_path / name / "run" / "clips.jsonl"
+        clip = json.loads(path.read_text())
+        for field in clip["fields"].values():
+            field["prediction_match_rate"] = {"hit": 1, "total": 1}
+        path.write_text(json.dumps(clip) + "\n")
+    rows = compare([f"weak={tmp_path}/weak/*", f"strong={tmp_path}/strong/*"])
+    assert [r["label"] for r in rows] == ["strong", "weak"]
+    weak = rows[1]["end_to_end"]
+    expected = (2 * 0.5 / 1.5) * (2 * 0.5 / 1.5)
+    assert weak["f1"] == pytest.approx(expected)
+    assert weak["f1_stddev"] == 0
+    assert weak["groups"] == pytest.approx(
+        {"what": expected, "how": expected, "why": expected}
+    )
+    assert rows[0]["end_to_end"]["f1"] == pytest.approx(1)
 
 
 def test_compare_zero_scores_and_cli_json(tmp_path, capsys):
