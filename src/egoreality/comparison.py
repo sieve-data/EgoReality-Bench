@@ -33,6 +33,7 @@ GROUPS = {
     "how": ["object_motion", "hand_contact", "hand_role"],
     "why": ["task_nodes", "outcome", "action_rationale"],
 }
+FIELDS = [field for names in GROUPS.values() for field in names]
 
 
 def f1(recall: float, precision: float) -> float:
@@ -75,7 +76,7 @@ def run_scores(run: Path, keep: set[str] | None = None) -> dict:
         raise ValueError(f"{run}: no evaluable clips selected")
     values = {key: hit / total for key, (hit, total) in counts.items() if total}
     result = {"clips": sorted(evaluated), "path": str(run)}
-    for group, fields in list(GROUPS.items()) + [("all", sum(GROUPS.values(), []))]:
+    for group, fields in list(GROUPS.items()) + [("all", FIELDS)]:
         recall = [
             v
             for k, v in values.items()
@@ -108,8 +109,11 @@ def field_end_to_end(counts: dict, field: str) -> float | None:
     counts; None when the selected clips give the field nothing to score.
 
     Fields without record matching (environment, domain, activity_tags) score
-    content only. Fields without label subfields (lineage) score record matching
-    only. When only one side has records, the missing side scores zero."""
+    content only. When only one side has records, the missing side scores zero.
+    When no label was scored (records matched, but every eligible label was
+    unknown), matched content is undefined: the field scores zero if its
+    record-matching F1 is zero, since the product is zero either way, and is
+    otherwise left out rather than credited with perfect content."""
 
     def ratios(direction: str) -> list[float]:
         return [
@@ -124,26 +128,26 @@ def field_end_to_end(counts: dict, field: str) -> float | None:
 
     recall, precision = ratios("recall"), ratios("precision")
     coverage, match = ratio("coverage"), ratio("prediction_match_rate")
-    labelled = bool(recall or precision)
-    matched = coverage is not None or match is not None
-    if not labelled and not matched:
-        return None
     content = (
         f1(
             statistics.mean(recall) if recall else 0.0,
             statistics.mean(precision) if precision else 0.0,
         )
-        if labelled
-        else 1.0
+        if recall or precision
+        else None
     )
-    matching = f1(coverage or 0.0, match or 0.0) if matched else 1.0
+    if coverage is None and match is None:
+        return content
+    matching = f1(coverage or 0.0, match or 0.0)
+    if content is None:
+        return 0.0 if matching == 0 else None
     return content * matching
 
 
 def end_to_end(counts: dict) -> dict:
     fields = {
         field: score
-        for field in sum(GROUPS.values(), [])
+        for field in FIELDS
         if (score := field_end_to_end(counts, field)) is not None
     }
     groups = {
@@ -199,7 +203,7 @@ def compare(specifications: list[str], keep: set[str] | None = None) -> list[dic
                 },
                 "fields": {
                     field: statistics.mean(r["fields"][field] for r in e2e)
-                    for field in sum(GROUPS.values(), [])
+                    for field in FIELDS
                     if all(field in r["fields"] for r in e2e)
                 },
             },
@@ -234,8 +238,10 @@ def render(rows: list[dict]) -> str:
 
     lines = [
         f"{'':30s} {'end-to-end label F1':^41s} | {'matched-content label scores':^34s}",
-        f"{'model':30s} {'F1':>6} {'±F1':>6} {'what':>6} {'how':>6} {'why':>6}       | "
-        f"{'L-rec':>6} {'L-prec':>6} {'F1':>6} {'±F1':>6} {'cover':>6}",
+        (
+            f"{'model':30s} {'F1':>6} {'±F1':>6} {'what':>6} {'how':>6} {'why':>6}       | "
+            f"{'L-rec':>6} {'L-prec':>6} {'F1':>6} {'±F1':>6} {'cover':>6}"
+        ),
     ]
     for row in rows:
         e2e = row["end_to_end"]

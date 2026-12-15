@@ -92,11 +92,14 @@ each field:
 3. Multiply the two.
 
 Fields without record matching (`environment`, `domain`, `activity_tags`)
-score content only; `lineage`, which has no label subfields, scores record
-matching only. When only one side has records, the missing rate counts as zero;
-a field with nothing to score in the selected clips is left out. Each category
-(what, how, why) is the mean of its fields, and the overall score is the mean of
-the three categories.
+score content only. When only one side has records, the missing rate counts as
+zero. A field can have matched records but no scored labels, for example when
+every eligible reference label is unknown; its matched-content F1 is then
+undefined, so it scores zero if its record-matching F1 is zero and is otherwise
+left out. A field with nothing to score in the selected clips is also left out.
+These cases arise only in small clip selections. Each category (what, how, why)
+is the mean of its fields, and the overall score is the mean of the three
+categories.
 
 **Matched-content label scores** average recall and precision over every
 subfield of every field, then take F1. They score only records inside matched
@@ -104,6 +107,8 @@ scopes, so unmatched records do not lower them; coverage, the mean over fields
 of the share of reference records matched, is reported beside them.
 
 Missing group metrics appear as a dash (null in JSON); zero recall and
-precision produce zero F1. `--output-json` optionally saves the metrics, with
-per-field end-to-end scores under `end_to_end.fields`, and the compared clip
-IDs alongside the printed table.
+precision produce zero F1. `--output-json` optionally saves the metrics and the
+compared clip IDs alongside the printed table. In each row, `end_to_end` holds
+the end-to-end label F1 (`f1`, `f1_stddev`), its per-category scores (`groups`)
+and per-field scores (`fields`); the top-level `recall`, `precision`, `f1`,
+`f1_stddev`, `coverage` and `groups` are the matched-content label scores.
